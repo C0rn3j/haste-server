@@ -148,6 +148,32 @@ or post.
 
 All of which are optional except `type` with very logical default values.
 
+### MariaDB
+
+To use MariaDB storage, install the `mariadb` package in npm:
+
+`npm install mariadb`
+
+Configure storage with a MariaDB connection URL:
+
+``` json
+{
+  "type": "mariadb",
+  "connectionUrl": "mariadb://user:password@host:3306/database"
+}
+```
+
+Alternatively, set `DATABASE_URL` to the connection URL. The `mysql://` URL
+scheme is also supported.
+
+Create the entries table before starting the server:
+
+``create table entries (id int not null auto_increment primary key, `key` varchar(255) not null, `value` text not null, expiration int, unique key (`key`));``
+
+You can also set an `expire` option to the number of seconds to expire keys in.
+This is off by default, but will constantly kick back expirations on each view
+or post.
+
 ### MongoDB
 
 To use mongodb storage you must install the 'mongodb' package in npm
@@ -302,13 +328,13 @@ Here is a list of all the environment variables
 
 |          Name          | Default value |                                                  Description                                                  |
 | :--------------------: | :-----------: | :-----------------------------------------------------------------------------------------------------------: |
-|      STORAGE_TYPE      |   memcached   |    Type of storage . Accepted values: "memcached","redis","postgres","rethinkdb", "amazon-s3", and "file"     |
-|      STORAGE_HOST      |   127.0.0.1   |                 Storage host. Applicable for types: memcached, redis, postgres, and rethinkdb                 |
-|      STORAGE_PORT      |     11211     |           Port on the storage host. Applicable for types: memcached, redis, postgres, and rethinkdb           |
-| STORAGE_EXPIRE_SECONDS |    2592000    | Number of seconds to expire keys in. Applicable for types. Redis, postgres, memcached. `expire` option to the |
-|       STORAGE_DB       |       2       |                    The name of the database. Applicable for redis, postgres, rethinkdb                        |
-|    STORAGE_PASSWORD    |               |                       Password for database. Applicable for redis, postrges, rethinkdb                        |
-|    STORAGE_USERNAME    |               |                           Database username. Applicable for redis, postgres, rethinkdb                        |
+|      STORAGE_TYPE      |   memcached   |    Type of storage . Accepted values: "memcached","redis","postgres","mariadb","rethinkdb", "amazon-s3", and "file"     |
+|      STORAGE_HOST      |   127.0.0.1   |                 Storage host. Applicable for types: memcached, redis, postgres, mariadb, and rethinkdb                 |
+|      STORAGE_PORT      | 11211 (memcached) |       Storage port. MariaDB defaults to 3306; applicable for memcached, redis, postgres, mariadb, and rethinkdb       |
+| STORAGE_EXPIRE_SECONDS |    2592000    | Number of seconds to expire keys in. Applicable for types. Redis, postgres, mariadb, memcached. `expire` option to the |
+|       STORAGE_DB       |       2       |                    The name of the database. Applicable for redis, postgres, mariadb, rethinkdb                        |
+|    STORAGE_PASSWORD    |               |                       Password for database. Applicable for redis, postgres, mariadb, rethinkdb                        |
+|    STORAGE_USERNAME    |               |                           Database username. Applicable for redis, postgres, mariadb, rethinkdb                        |
 |   STORAGE_AWS_BUCKET   |               |                          Applicable for amazon-s3. This is the name of the S3 bucket                          |
 |   STORAGE_AWS_REGION   |               |                      Applicable for amazon-s3. The region in which the bucket is located                      |
 |    STORAGE_FILEPATH    |               |                            Path to file to save data to. Applicable for type file                             |

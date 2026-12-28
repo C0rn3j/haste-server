@@ -31,6 +31,8 @@ const {
   DOCUMENTS,
 } = process.env;
 
+const storagePort = STORAGE_PORT || (STORAGE_TYPE === 'mariadb' ? '3306' : '5432');
+
 const config = {
   host: HOST,
   port: Number(PORT),
@@ -90,7 +92,7 @@ const config = {
     expire: Number(STORAGE_EXPIRE_SECONDS),
     bucket: STORAGE_AWS_BUCKET,
     region: STORAGE_AWS_REGION,
-    connectionUrl: `postgres://${STORAGE_USERNAME}:${STORAGE_PASSWORD}@${STORAGE_HOST}:${STORAGE_PORT}/${STORAGE_DB}`,
+    connectionUrl: `${STORAGE_TYPE === 'mariadb' ? 'mariadb' : 'postgres'}://${STORAGE_USERNAME}:${STORAGE_PASSWORD}@${STORAGE_HOST}:${storagePort}/${STORAGE_DB}`,
     db: STORAGE_DB,
     user: STORAGE_USERNAME,
     password: STORAGE_PASSWORD,
